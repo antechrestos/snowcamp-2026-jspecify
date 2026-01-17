@@ -1,5 +1,7 @@
 package org.demo.snowcamp2026.model;
 
+import org.jspecify.annotations.Nullable;
+
 import java.util.List;
 
 public interface Good {
@@ -8,5 +10,5 @@ public interface Good {
 
     String getDescription();
 
-    List<String> getIngredients();
+    @Nullable List<@Nullable String> getIngredients();
 }
