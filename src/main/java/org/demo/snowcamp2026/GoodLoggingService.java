@@ -2,6 +2,9 @@ package org.demo.snowcamp2026;
 
 import org.demo.snowcamp2026.model.Good;
 
+import java.util.Objects;
+import java.util.function.Predicate;
+
 public class GoodLoggingService {
 
     private final GoodRepository goodRepository;
@@ -21,10 +24,11 @@ public class GoodLoggingService {
                 "%s (%s) contains [%s]\n",
                 good.getDescription().toLowerCase(),
                 good.getName(),
-                String.join(", ", good.getIngredients().stream()
+                good.getIngredients() != null ?String.join(", ", good.getIngredients().stream()
+                        .filter(Predicate.not(Objects::isNull))
                         .map(String::toLowerCase)
                         .toList()
-                )
+                ) : ""
         );
     }
 
